@@ -28,8 +28,10 @@ exports.makePaymentController = async (req, res) => {
           quantity: 1,
         },
       ],
-      success_url: `http://localhost:5173/paymentsuccess?bookingId=${bookingId}`,
-      cancel_url: `http://localhost:5173/paymenterror`,
+      // success_url: `http://localhost:5173/paymentsuccess?bookingId=${bookingId}`,
+      // cancel_url: `http://localhost:5173/paymenterror`,
+      success_url: `https://bookn-fix-frontend.vercel.app/paymentsuccess?bookingId=${bookingId}`,
+      cancel_url: `https://bookn-fix-frontend.vercel.app/paymenterror`,
     });
     res.status(200).json({ checkoutSessionUrl: session.url });
   } catch (error) {
